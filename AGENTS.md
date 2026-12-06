@@ -1,6 +1,6 @@
-# Project: Scrollstory – Helga Duffy
+# Project: Scrollstory – Helga Duffy (backend)
 
-Node/Express backend. A separate Node.js/Express/MongoDB API lives in the scrollstory-backend repo.
+Node.js + Express API with a MongoDB (Atlas) database and websockets. The Vue.js + Three.js frontend lives in the scrollstory-frontend repo.
 
 Use conventional commits for every commit message. For example, a new feature: "feat: add new feature". A bug fix: "fix: fix bug". Code reorganisation without behaviour change: "refactor: ...". Maintenance or config: "chore: ...".
 
