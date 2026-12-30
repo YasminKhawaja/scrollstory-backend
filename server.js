@@ -5,8 +5,21 @@ require('dotenv').config({ quiet: true })
 const app = express()
 const port = 3000
 
+app.use(express.json())
+
 app.get('/api/health', (request, response) => {
   response.json({ status: 'ok' })
+})
+
+app.use('/api/achievements', require('./src/routes/achievements'))
+
+app.use((error, request, response, next) => {
+  if (error.type === 'entity.parse.failed') {
+    return response.status(400).json({ error: 'Ongeldige JSON-invoer.' })
+  }
+
+  console.error('Verzoek verwerken mislukt:', error.message)
+  return response.status(500).json({ error: 'Er is iets misgegaan.' })
 })
 
 async function startServer() {
